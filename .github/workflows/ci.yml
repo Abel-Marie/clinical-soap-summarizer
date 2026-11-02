@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv python install 3.12
+      - run: uv sync --all-groups
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src evals
+      - run: uv run pytest
+      - name: Offline end-to-end smoke (data -> run -> eval)
+        run: |
+          uv run python -m clinical_soap_summarizer.cli data
+          uv run python -m clinical_soap_summarizer.cli run
+          uv run python -m evals.run --check
