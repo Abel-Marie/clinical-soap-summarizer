@@ -184,10 +184,26 @@ def med_action(ctx: CheckContext) -> list[RuleHit]:
         if generic not in ctx.nx_meds:
             continue  # MED-OMIT's job
         acted = [m for m in tx_mentions if m.action]
-        if not acted:
-            continue  # no decision was stated; nothing to compare
-        expected = acted[-1].action
         plan = [m for m in ctx.plan_mentions(generic) if m.action]
+        if not acted:
+            # v1.1.0: a drug that was discussed but never given a decision is implicitly
+            # unchanged, so the only Plan action it can carry is "continue".
+            if plan and plan[-1].action != "continue":
+                hits.append(
+                    RuleHit(
+                        f"Plan says '{plan[-1].action}' {generic} but no change was discussed "
+                        "(implied 'continue')",
+                        statement_ids=_sids(plan),
+                        turn_ids=_tids(tx_mentions),
+                        details={
+                            "generic": generic,
+                            "expected": "continue (implied)",
+                            "found": plan[-1].action,
+                        },
+                    )
+                )
+            continue
+        expected = acted[-1].action
         if not plan:
             hits.append(
                 RuleHit(

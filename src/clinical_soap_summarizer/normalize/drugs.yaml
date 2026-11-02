@@ -6,7 +6,7 @@
 # This file is the *system's* knowledge. It intentionally does not import the simulator's
 # catalog: gaps between the two (e.g. a brand name the KB does not know) are real, measurable
 # extraction errors.
-version: "1.0.0"
+version: "1.1.0"
 drugs:
   - {generic: lisinopril, rxcui: "29046", brands: [Zestril, Prinivil]}
   - {generic: amlodipine, rxcui: "17767", brands: [Norvasc]}
@@ -44,7 +44,7 @@ drugs:
   - {generic: fluoxetine, rxcui: "4493", brands: [Prozac]}
   - {generic: bupropion, rxcui: "42347", brands: [Wellbutrin]}
   - {generic: duloxetine, rxcui: "72625", brands: [Cymbalta]}
-  - {generic: trazodone, rxcui: "10737", brands: []}
+  - {generic: trazodone, rxcui: "10737", brands: [Desyrel]}
   - {generic: gabapentin, rxcui: "25480", brands: [Neurontin]}
   - {generic: sumatriptan, rxcui: "37418", brands: [Imitrex]}
   - {generic: omeprazole, rxcui: "7646", brands: [Prilosec]}

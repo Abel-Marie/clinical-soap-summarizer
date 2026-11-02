@@ -209,6 +209,7 @@ FROM_TO_RE = re.compile(
 )
 FREQ_RES = [(re.compile(p, re.IGNORECASE), code) for p, code in lx.FREQUENCIES]
 PRN_RE = re.compile(lx.PRN, re.IGNORECASE)
+CORRECTION_RE = re.compile(lx.SELF_CORRECTION, re.IGNORECASE)
 ROUTE_RES = [(re.compile(p, re.IGNORECASE), code) for p, code in lx.ROUTES]
 ACTION_RES = [(re.compile(p, re.IGNORECASE), code) for p, code in lx.ACTIONS]
 ALLERGY_CUE_RE = re.compile(lx.ALLERGY_CUE, re.IGNORECASE)
@@ -260,6 +261,16 @@ FOLLOWUP_RE = re.compile(
 _LATERALITY = {"left": "left", "right": "right", "bilateral": "bilateral", "both": "bilateral"}
 
 
+def canonical_terms(text: str) -> set[str]:
+    """Canonical names for every drug, finding and condition surface in ``text`` (no ConText):
+    'Lipitor ... stuffy nose' -> {'atorvastatin', 'nasal congestion'}. Used for vocabulary
+    normalisation by baselines, not by the checklist."""
+    out = {d.generic for d in load_lexicon().find(text)}
+    out |= {_FINDING_OF[_surface_key(m.group(0))] for m in FINDING_RE.finditer(text)}
+    out |= {_CONDITION_OF[_surface_key(m.group(0))] for m in CONDITION_RE.finditer(text)}
+    return out
+
+
 def answer_polarity(text: str) -> str | None:
     """'yes' / 'no' for a patient answer that starts with one, else None."""
     t = _FILLER_RE.sub("", text.strip()).lstrip(" ,.")
@@ -294,9 +305,17 @@ def _laterality(tokens: list[Token], start_tok: int, end_tok: int, after: int = 
 
 # ----------------------------------------------------------------------------- extractor
 class ClinicalExtractor:
-    def __init__(self, drugs: DrugLexicon | None = None, context: ConText | None = None) -> None:
+    def __init__(
+        self,
+        drugs: DrugLexicon | None = None,
+        context: ConText | None = None,
+        *,
+        dialogue_context: bool = True,
+    ) -> None:
         self.drugs = drugs or load_lexicon()
         self.context = context or ConText()
+        # Ablation switch: False disables question/answer propagation in transcripts.
+        self.dialogue_context = dialogue_context
 
     # ------------------------------------------------------------------ text
     def extract_text(
@@ -329,11 +348,13 @@ class ClinicalExtractor:
                 out.extend(ex)
                 prev = (turn.turn_id, turn.text, ex)
                 continue
-            allergy_q = bool(prev and "?" in prev[1] and re.search(r"allerg", prev[1], re.I))
+            allergy_q = self.dialogue_context and bool(
+                prev and "?" in prev[1] and re.search(r"allerg", prev[1], re.I)
+            )
             ex = self.extract_text(
                 turn.text, turn.turn_id, speaker="patient", allergy_context=allergy_q
             )
-            if prev is not None:
+            if prev is not None and self.dialogue_context:
                 self._apply_dialogue_context(turn.turn_id, turn.text, prev, ex, allergy_q)
             out.extend(ex)
             prev = None
@@ -477,7 +498,7 @@ class ClinicalExtractor:
         out: Extraction,
     ) -> None:
         if not meds:
-            doses = [(float(n), lx.UNITS[u.lower()]) for n, u in DOSE_RE.findall(s)]
+            doses = _doses(s)
             if doses:
                 out.orphan_doses.append(
                     OrphanDose(
@@ -504,7 +525,7 @@ class ClinicalExtractor:
                 sentence=s,
             )
             ft = FROM_TO_RE.search(seg)
-            doses = [(float(n), lx.UNITS[u.lower()]) for n, u in DOSE_RE.findall(seg)]
+            doses = _doses(seg)
             if ft:
                 unit = lx.UNITS[ft.group(3).lower()]
                 mention.previous_strength = float(ft.group(1))
@@ -628,6 +649,18 @@ class ClinicalExtractor:
                     out.vitals.append(VitalMention("spo2", float(m.group(1)), "%", source))
                 else:
                     out.vitals.append(VitalMention("hr", float(m.group(1)), "bpm", source))
+
+
+def _doses(text: str) -> list[tuple[float, str]]:
+    """All doses in ``text``; if the speaker corrects themselves ("20 mg, no wait, 40 mg"), doses
+    before the last correction cue are dropped as long as one follows it."""
+    found = [
+        (m.start(), float(m.group(1)), lx.UNITS[m.group(2).lower()]) for m in DOSE_RE.finditer(text)
+    ]
+    cues = [m.end() for m in CORRECTION_RE.finditer(text)]
+    if cues and any(pos > cues[-1] for pos, _, _ in found):
+        found = [d for d in found if d[0] > cues[-1]]
+    return [(value, unit) for _, value, unit in found]
 
 
 def _frequency(text: str) -> str | None:

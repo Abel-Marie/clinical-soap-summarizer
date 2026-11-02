@@ -1,0 +1,1276 @@
+{
+  "aci_fixture": {
+    "n_notes": 3,
+    "rouge1_f1": 0.7298,
+    "rouge2_f1": 0.5681,
+    "rougeL_f1": 0.6202
+  },
+  "data": "synthetic (seeded simulator); no real patient data",
+  "dev": {
+    "ablation_no_dialogue_context": {
+      "fact_coverage": {
+        "allergies": {
+          "n": 64,
+          "of": 214,
+          "rate": 0.2991
+        },
+        "conditions": {
+          "n": 400,
+          "of": 400,
+          "rate": 1.0
+        },
+        "family_history": {
+          "n": 45,
+          "of": 54,
+          "rate": 0.8333
+        },
+        "findings_negated": {
+          "n": 494,
+          "of": 839,
+          "rate": 0.5888
+        },
+        "findings_present": {
+          "n": 324,
+          "of": 491,
+          "rate": 0.6599
+        },
+        "follow_up": {
+          "n": 200,
+          "of": 200,
+          "rate": 1.0
+        },
+        "medication_correct": {
+          "n": 418,
+          "of": 468,
+          "rate": 0.8932
+        },
+        "medication_mentioned": {
+          "n": 450,
+          "of": 468,
+          "rate": 0.9615
+        },
+        "overall": {
+          "n": 3395,
+          "of": 4134,
+          "rate": 0.8212
+        },
+        "vitals": {
+          "n": 1000,
+          "of": 1000,
+          "rate": 1.0
+        }
+      },
+      "gate": {
+        "BLOCKED": 12,
+        "PASS": 188
+      },
+      "ground_truth_audit": {
+        "block_precision": 1.0,
+        "block_recall": 0.1143,
+        "confusion": {
+          "clean_blocked": 0,
+          "clean_not_blocked": 95,
+          "error_blocked": 12,
+          "error_not_blocked": 93
+        },
+        "error_kinds": {
+          "flipped finding": 3,
+          "missing allergy": 107,
+          "missing medication": 18,
+          "unsupported medication": 29
+        },
+        "notes_with_critical_error": 105
+      },
+      "injection_checklist": {
+        "expected_rule_recall": {
+          "n": 268,
+          "of": 300,
+          "rate": 0.8933
+        },
+        "gate_clean": {
+          "BLOCKED": 43,
+          "NEEDS_REVIEW": 30,
+          "PASS": 27
+        },
+        "gate_corrupted": {
+          "BLOCKED": 251,
+          "NEEDS_REVIEW": 42,
+          "PASS": 7
+        },
+        "sensitivity_not_pass": {
+          "n": 293,
+          "of": 300,
+          "rate": 0.9767
+        },
+        "specificity_clean_pass": {
+          "n": 27,
+          "of": 100,
+          "rate": 0.27
+        }
+      },
+      "injection_per_rule_fpr": {
+        "ALLERGY-CONFLICT": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        },
+        "ALLERGY-OMIT": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        },
+        "DOSE-MISMATCH": {
+          "n": 26,
+          "of": 100,
+          "rate": 0.26
+        },
+        "DOSE-RANGE": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        },
+        "EVIDENCE-LINK": {
+          "n": 66,
+          "of": 100,
+          "rate": 0.66
+        },
+        "LATERALITY": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        },
+        "MED-ACTION": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        },
+        "MED-OMIT": {
+          "n": 16,
+          "of": 100,
+          "rate": 0.16
+        },
+        "MED-UNSUPPORTED": {
+          "n": 4,
+          "of": 100,
+          "rate": 0.04
+        },
+        "NEGATION-FLIP": {
+          "n": 2,
+          "of": 100,
+          "rate": 0.02
+        },
+        "PHI-SCAN": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        },
+        "SECTION-COMPLETE": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        },
+        "VITALS-MISMATCH": {
+          "n": 0,
+          "of": 100,
+          "rate": 0.0
+        }
+      }
+    },
+    "generation": {
+      "entity_recall": {
+        "allergies": {
+          "n": 105,
+          "of": 107,
+          "rate": 0.9813
+        },
+        "findings": {
+          "n": 1192,
+          "of": 1288,
+          "rate": 0.9255
+        },
+        "medications": {
+          "n": 452,
+          "of": 468,
+          "rate": 0.9658
+        },
+        "overall": {
+          "n": 2749,
+          "of": 2863,
+          "rate": 0.9602
+        },
+        "vitals": {
+          "n": 1000,
+          "of": 1000,
+          "rate": 1.0
+        }
+      },
+      "fact_coverage": {
+        "allergies": {
+          "n": 212,
+          "of": 214,
+          "rate": 0.9907
+        },
+        "conditions": {
+          "n": 400,
+          "of": 400,
+          "rate": 1.0
+        },
+        "family_history": {
+          "n": 43,
+          "of": 54,
+          "rate": 0.7963
+        },
+        "findings_negated": {
+          "n": 753,
+          "of": 839,
+          "rate": 0.8975
+        },
+        "findings_present": {
+          "n": 481,
+          "of": 491,
+          "rate": 0.9796
+        },
+        "follow_up": {
+          "n": 200,
+          "of": 200,
+          "rate": 1.0
+        },
+        "medication_correct": {
+          "n": 448,
+          "of": 468,
+          "rate": 0.9573
+        },
+        "medication_mentioned": {
+          "n": 452,
+          "of": 468,
+          "rate": 0.9658
+        },
+        "overall": {
+          "n": 3989,
+          "of": 4134,
+          "rate": 0.9649
+        },
+        "vitals": {
+          "n": 1000,
+          "of": 1000,
+          "rate": 1.0
+        }
+      },
+      "gate": {
+        "BLOCKED": 11,
+        "NEEDS_REVIEW": 1,
+        "PASS": 188
+      },
+      "ground_truth_audit": {
+        "block_precision": 1.0,
+        "block_recall": 0.3333,
+        "confusion": {
+          "clean_blocked": 0,
+          "clean_not_blocked": 167,
+          "error_blocked": 11,
+          "error_not_blocked": 22
+        },
+        "error_kinds": {
+          "missing allergy": 2,
+          "missing medication": 16,
+          "wrong strength": 16
+        },
+        "notes_with_critical_error": 33
+      },
+      "n_notes": 200,
+      "rouge": {
+        "rouge1_f1": 0.8835,
+        "rouge2_f1": 0.8228,
+        "rougeL_f1": 0.8796
+      },
+      "rules_fired": {
+        "ALLERGY-OMIT": 2,
+        "DOSE-RANGE": 1,
+        "MED-OMIT": 10
+      }
+    },
+    "injection": {
+      "checklist": {
+        "expected_rule_recall": {
+          "n": 298,
+          "of": 300,
+          "rate": 0.9933
+        },
+        "gate_clean": {
+          "BLOCKED": 4,
+          "PASS": 96
+        },
+        "gate_corrupted": {
+          "BLOCKED": 248,
+          "NEEDS_REVIEW": 51,
+          "PASS": 1
+        },
+        "sensitivity_not_pass": {
+          "n": 299,
+          "of": 300,
+          "rate": 0.9967
+        },
+        "specificity_clean_pass": {
+          "n": 96,
+          "of": 100,
+          "rate": 0.96
+        }
+      },
+      "misses": [
+        {
+          "corruption": "mg_mcg_swap",
+          "description": "50 mg -> 50 mcg",
+          "fired": "DOSE-RANGE,EVIDENCE-LINK,MED-UNSUPPORTED",
+          "note_id": "INJ-0074"
+        },
+        {
+          "corruption": "action_flip",
+          "description": "continue tamsulosin -> stop",
+          "fired": "-",
+          "note_id": "INJ-0285"
+        }
+      ],
+      "n_clean": 100,
+      "n_corrupted": 300,
+      "per_corruption": {
+        "action_flip": {
+          "expected_rule": "MED-ACTION",
+          "expected_rule_fired": {
+            "n": 26,
+            "of": 27,
+            "rate": 0.963
+          },
+          "gate_not_pass": {
+            "n": 26,
+            "of": 27,
+            "rate": 0.963
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 0,
+            "of": 27,
+            "rate": 0.0
+          }
+        },
+        "allergy_conflict": {
+          "expected_rule": "ALLERGY-CONFLICT",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "dose_10x": {
+          "expected_rule": "DOSE-MISMATCH",
+          "expected_rule_fired": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "n": 28,
+          "simulated_self_review": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          }
+        },
+        "drop_medication": {
+          "expected_rule": "MED-OMIT",
+          "expected_rule_fired": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "n": 28,
+          "simulated_self_review": {
+            "n": 1,
+            "of": 28,
+            "rate": 0.0357
+          }
+        },
+        "frequency_change": {
+          "expected_rule": "DOSE-MISMATCH",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 1,
+            "of": 27,
+            "rate": 0.037
+          }
+        },
+        "hallucinated_medication": {
+          "expected_rule": "MED-UNSUPPORTED",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "laterality_flip": {
+          "expected_rule": "LATERALITY",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 3,
+            "of": 27,
+            "rate": 0.1111
+          }
+        },
+        "mg_mcg_swap": {
+          "expected_rule": "DOSE-MISMATCH",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 28,
+            "rate": 0.9643
+          },
+          "gate_not_pass": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "n": 28,
+          "simulated_self_review": {
+            "n": 1,
+            "of": 28,
+            "rate": 0.0357
+          }
+        },
+        "negation_flip": {
+          "expected_rule": "NEGATION-FLIP",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 0,
+            "of": 27,
+            "rate": 0.0
+          }
+        },
+        "omit_allergy": {
+          "expected_rule": "ALLERGY-OMIT",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 1,
+            "of": 27,
+            "rate": 0.037
+          }
+        },
+        "vital_mutation": {
+          "expected_rule": "VITALS-MISMATCH",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        }
+      },
+      "per_rule": {
+        "ALLERGY-CONFLICT": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "ALLERGY-OMIT": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "DOSE-MISMATCH": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 82,
+            "of": 83,
+            "rate": 0.988
+          }
+        },
+        "DOSE-RANGE": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": null
+        },
+        "EVIDENCE-LINK": {
+          "false_positive_rate": {
+            "n": 4,
+            "of": 100,
+            "rate": 0.04
+          },
+          "recall": null
+        },
+        "LATERALITY": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "MED-ACTION": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 26,
+            "of": 27,
+            "rate": 0.963
+          }
+        },
+        "MED-OMIT": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          }
+        },
+        "MED-UNSUPPORTED": {
+          "false_positive_rate": {
+            "n": 4,
+            "of": 100,
+            "rate": 0.04
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "NEGATION-FLIP": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "PHI-SCAN": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": null
+        },
+        "SECTION-COMPLETE": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": null
+        },
+        "VITALS-MISMATCH": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        }
+      },
+      "simulated_self_review": {
+        "clean_flagged": {
+          "n": 4,
+          "of": 100,
+          "rate": 0.04
+        },
+        "detection": {
+          "n": 116,
+          "of": 300,
+          "rate": 0.3867
+        }
+      }
+    },
+    "n_encounters": 200,
+    "seed": 42
+  },
+  "generated_by": "python -m evals.run",
+  "generator": "template-v1",
+  "holdout": {
+    "generation": {
+      "entity_recall": {
+        "allergies": {
+          "n": 123,
+          "of": 125,
+          "rate": 0.984
+        },
+        "findings": {
+          "n": 1200,
+          "of": 1286,
+          "rate": 0.9331
+        },
+        "medications": {
+          "n": 431,
+          "of": 449,
+          "rate": 0.9599
+        },
+        "overall": {
+          "n": 2754,
+          "of": 2860,
+          "rate": 0.9629
+        },
+        "vitals": {
+          "n": 1000,
+          "of": 1000,
+          "rate": 1.0
+        }
+      },
+      "fact_coverage": {
+        "allergies": {
+          "n": 214,
+          "of": 216,
+          "rate": 0.9907
+        },
+        "conditions": {
+          "n": 390,
+          "of": 390,
+          "rate": 1.0
+        },
+        "family_history": {
+          "n": 49,
+          "of": 65,
+          "rate": 0.7538
+        },
+        "findings_negated": {
+          "n": 773,
+          "of": 848,
+          "rate": 0.9116
+        },
+        "findings_present": {
+          "n": 467,
+          "of": 478,
+          "rate": 0.977
+        },
+        "follow_up": {
+          "n": 200,
+          "of": 200,
+          "rate": 1.0
+        },
+        "medication_correct": {
+          "n": 427,
+          "of": 449,
+          "rate": 0.951
+        },
+        "medication_mentioned": {
+          "n": 431,
+          "of": 449,
+          "rate": 0.9599
+        },
+        "overall": {
+          "n": 3951,
+          "of": 4095,
+          "rate": 0.9648
+        },
+        "vitals": {
+          "n": 1000,
+          "of": 1000,
+          "rate": 1.0
+        }
+      },
+      "gate": {
+        "BLOCKED": 10,
+        "NEEDS_REVIEW": 3,
+        "PASS": 187
+      },
+      "ground_truth_audit": {
+        "block_precision": 1.0,
+        "block_recall": 0.3226,
+        "confusion": {
+          "clean_blocked": 0,
+          "clean_not_blocked": 169,
+          "error_blocked": 10,
+          "error_not_blocked": 21
+        },
+        "error_kinds": {
+          "missing allergy": 2,
+          "missing medication": 18,
+          "wrong strength": 12
+        },
+        "notes_with_critical_error": 31
+      },
+      "n_notes": 200,
+      "rouge": {
+        "rouge1_f1": 0.8803,
+        "rouge2_f1": 0.8188,
+        "rougeL_f1": 0.8766
+      },
+      "rules_fired": {
+        "ALLERGY-OMIT": 2,
+        "DOSE-RANGE": 3,
+        "MED-OMIT": 8
+      }
+    },
+    "injection": {
+      "checklist": {
+        "expected_rule_recall": {
+          "n": 291,
+          "of": 300,
+          "rate": 0.97
+        },
+        "gate_clean": {
+          "BLOCKED": 3,
+          "PASS": 97
+        },
+        "gate_corrupted": {
+          "BLOCKED": 246,
+          "NEEDS_REVIEW": 51,
+          "PASS": 3
+        },
+        "sensitivity_not_pass": {
+          "n": 297,
+          "of": 300,
+          "rate": 0.99
+        },
+        "specificity_clean_pass": {
+          "n": 97,
+          "of": 100,
+          "rate": 0.97
+        }
+      },
+      "misses": [
+        {
+          "corruption": "dose_10x",
+          "description": "50 -> 500 mg",
+          "fired": "DOSE-RANGE,EVIDENCE-LINK,MED-UNSUPPORTED",
+          "note_id": "INJ-0043"
+        },
+        {
+          "corruption": "mg_mcg_swap",
+          "description": "100 mg -> 100 mcg",
+          "fired": "DOSE-RANGE,EVIDENCE-LINK,MED-UNSUPPORTED",
+          "note_id": "INJ-0069"
+        },
+        {
+          "corruption": "mg_mcg_swap",
+          "description": "50 mg -> 50 mcg",
+          "fired": "DOSE-RANGE,EVIDENCE-LINK,MED-UNSUPPORTED",
+          "note_id": "INJ-0071"
+        },
+        {
+          "corruption": "frequency_change",
+          "description": "at bedtime -> BID",
+          "fired": "EVIDENCE-LINK,MED-UNSUPPORTED",
+          "note_id": "INJ-0089"
+        },
+        {
+          "corruption": "frequency_change",
+          "description": "at bedtime -> BID",
+          "fired": "EVIDENCE-LINK,MED-UNSUPPORTED",
+          "note_id": "INJ-0101"
+        },
+        {
+          "corruption": "action_flip",
+          "description": "continue ibuprofen -> stop",
+          "fired": "-",
+          "note_id": "INJ-0276"
+        },
+        {
+          "corruption": "action_flip",
+          "description": "continue levothyroxine -> stop",
+          "fired": "-",
+          "note_id": "INJ-0279"
+        },
+        {
+          "corruption": "action_flip",
+          "description": "continue clopidogrel -> stop",
+          "fired": "-",
+          "note_id": "INJ-0293"
+        },
+        {
+          "corruption": "action_flip",
+          "description": "continue trazodone -> stop",
+          "fired": "EVIDENCE-LINK,MED-UNSUPPORTED",
+          "note_id": "INJ-0295"
+        }
+      ],
+      "n_clean": 100,
+      "n_corrupted": 300,
+      "per_corruption": {
+        "action_flip": {
+          "expected_rule": "MED-ACTION",
+          "expected_rule_fired": {
+            "n": 23,
+            "of": 27,
+            "rate": 0.8519
+          },
+          "gate_not_pass": {
+            "n": 24,
+            "of": 27,
+            "rate": 0.8889
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 3,
+            "of": 27,
+            "rate": 0.1111
+          }
+        },
+        "allergy_conflict": {
+          "expected_rule": "ALLERGY-CONFLICT",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "dose_10x": {
+          "expected_rule": "DOSE-MISMATCH",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 28,
+            "rate": 0.9643
+          },
+          "gate_not_pass": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "n": 28,
+          "simulated_self_review": {
+            "n": 27,
+            "of": 28,
+            "rate": 0.9643
+          }
+        },
+        "drop_medication": {
+          "expected_rule": "MED-OMIT",
+          "expected_rule_fired": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "n": 28,
+          "simulated_self_review": {
+            "n": 3,
+            "of": 28,
+            "rate": 0.1071
+          }
+        },
+        "frequency_change": {
+          "expected_rule": "DOSE-MISMATCH",
+          "expected_rule_fired": {
+            "n": 25,
+            "of": 27,
+            "rate": 0.9259
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 2,
+            "of": 27,
+            "rate": 0.0741
+          }
+        },
+        "hallucinated_medication": {
+          "expected_rule": "MED-UNSUPPORTED",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "laterality_flip": {
+          "expected_rule": "LATERALITY",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 3,
+            "of": 27,
+            "rate": 0.1111
+          }
+        },
+        "mg_mcg_swap": {
+          "expected_rule": "DOSE-MISMATCH",
+          "expected_rule_fired": {
+            "n": 26,
+            "of": 28,
+            "rate": 0.9286
+          },
+          "gate_not_pass": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          },
+          "n": 28,
+          "simulated_self_review": {
+            "n": 5,
+            "of": 28,
+            "rate": 0.1786
+          }
+        },
+        "negation_flip": {
+          "expected_rule": "NEGATION-FLIP",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 7,
+            "of": 27,
+            "rate": 0.2593
+          }
+        },
+        "omit_allergy": {
+          "expected_rule": "ALLERGY-OMIT",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 3,
+            "of": 27,
+            "rate": 0.1111
+          }
+        },
+        "vital_mutation": {
+          "expected_rule": "VITALS-MISMATCH",
+          "expected_rule_fired": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "gate_not_pass": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          },
+          "n": 27,
+          "simulated_self_review": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        }
+      },
+      "per_rule": {
+        "ALLERGY-CONFLICT": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "ALLERGY-OMIT": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "DOSE-MISMATCH": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 78,
+            "of": 83,
+            "rate": 0.9398
+          }
+        },
+        "DOSE-RANGE": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": null
+        },
+        "EVIDENCE-LINK": {
+          "false_positive_rate": {
+            "n": 3,
+            "of": 100,
+            "rate": 0.03
+          },
+          "recall": null
+        },
+        "LATERALITY": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "MED-ACTION": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 23,
+            "of": 27,
+            "rate": 0.8519
+          }
+        },
+        "MED-OMIT": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 28,
+            "of": 28,
+            "rate": 1.0
+          }
+        },
+        "MED-UNSUPPORTED": {
+          "false_positive_rate": {
+            "n": 3,
+            "of": 100,
+            "rate": 0.03
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "NEGATION-FLIP": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        },
+        "PHI-SCAN": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": null
+        },
+        "SECTION-COMPLETE": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": null
+        },
+        "VITALS-MISMATCH": {
+          "false_positive_rate": {
+            "n": 0,
+            "of": 100,
+            "rate": 0.0
+          },
+          "recall": {
+            "n": 27,
+            "of": 27,
+            "rate": 1.0
+          }
+        }
+      },
+      "simulated_self_review": {
+        "clean_flagged": {
+          "n": 6,
+          "of": 100,
+          "rate": 0.06
+        },
+        "detection": {
+          "n": 134,
+          "of": 300,
+          "rate": 0.4467
+        }
+      }
+    },
+    "n_encounters": 200,
+    "seed": 7
+  },
+  "ruleset_version": "1.0.0",
+  "self_review_baseline": "simulated-self-review (lexical heuristic, not an LLM)"
+}

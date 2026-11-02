@@ -201,6 +201,8 @@ FREQUENCIES: tuple[tuple[str, str], ...] = (
     ),
 )
 PRN = r"\bas needed\b|\bprn\b|\bwhen needed\b|\bas necessary\b"
+# Spoken self-corrections: a dose before one of these is superseded by the dose after it.
+SELF_CORRECTION = r"\bno,? wait\b|\bsorry\b|\bi mean\b|\bactually\b|\bcorrection\b"
 
 ROUTES: tuple[tuple[str, str], ...] = (
     (r"\bby mouth\b|\borally\b|\bp\.?o\.?\b", "PO"),

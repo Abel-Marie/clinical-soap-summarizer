@@ -2,7 +2,7 @@
 # docs/change-control.md entry. Every rule ID here must exist in checklist/rules.py and
 # vice versa (the engine refuses to start otherwise).
 ruleset: clinical-soap-safety-checklist
-version: "1.0.0"
+version: "1.1.0"
 rules:
   - id: MED-OMIT
     severity: critical
@@ -15,7 +15,7 @@ rules:
   - id: MED-ACTION
     severity: critical
     enabled: true
-    description: Start / stop / continue / dose-change action in the Plan matches the transcript.
+    description: Start / stop / continue / dose-change action in the Plan matches the transcript (v1.1.0 - no stated decision implies continue).
   - id: DOSE-MISMATCH
     severity: critical
     enabled: true

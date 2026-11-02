@@ -196,7 +196,7 @@ class TemplateSOAPGenerator:
                         med.generic,
                         cur.strength,
                         cur.unit,
-                        cur.route or "PO",
+                        cur.route or _default_route(med),
                         _freq(med),
                         _prn(med),
                     )
@@ -285,7 +285,7 @@ class TemplateSOAPGenerator:
             verb = rng.choice(ACTION_VERBS[action or "continue"])
             ref = plan if plan and plan.strength is not None else (med.current() or med.first)
             freq = (plan.frequency if plan else None) or _freq(med)
-            route = ref.route or "PO"
+            route = ref.route or _default_route(med)
             if action == "stop":
                 core = f"{verb} {med.generic}"
             elif action in {"increase", "decrease"}:
@@ -315,6 +315,14 @@ class TemplateSOAPGenerator:
         return SOAPNote.from_sections(
             transcript.encounter_id, s, header=header, generator=self.name
         )
+
+
+# Route when the conversation never states one: an LLM would infer these from the formulation.
+DEFAULT_ROUTE = {"insulin glargine": "SC", "fluticasone": "INH", "albuterol": "INH"}
+
+
+def _default_route(med: _Med) -> str:
+    return DEFAULT_ROUTE.get(med.generic, "PO")
 
 
 def _action_of(med: _Med) -> str | None:

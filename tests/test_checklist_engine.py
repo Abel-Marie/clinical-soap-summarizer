@@ -39,7 +39,7 @@ def test_ruleset_matches_spec_and_registry() -> None:
     rs = load_ruleset()
     assert {r.id: r.severity for r in rs.rules} == SPEC_RULES
     assert set(REGISTRY) == set(SPEC_RULES)
-    assert rs.version == "1.0.0"
+    assert rs.version == "1.1.0"
     assert len(rs.sha256) == 64
 
 

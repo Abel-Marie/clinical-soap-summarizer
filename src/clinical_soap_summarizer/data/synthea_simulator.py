@@ -406,13 +406,14 @@ class _EncounterBuilder:
             )
 
         fu_words = number_to_words(fu_amount) if self.chance(0.5) else str(fu_amount)
+        fu_unit = fu_period if fu_amount != 1 else fu_period.rstrip("s")
         d.say(
             "doctor",
             self.pick(
                 (
-                    f"Let's have you come back in {fu_words} {fu_period}.",
-                    f"I'd like to see you again in {fu_words} {fu_period}.",
-                    f"Follow up with me in {fu_words} {fu_period}.",
+                    f"Let's have you come back in {fu_words} {fu_unit}.",
+                    f"I'd like to see you again in {fu_words} {fu_unit}.",
+                    f"Follow up with me in {fu_words} {fu_unit}.",
                 )
             ),
             [follow_up.fact_id],

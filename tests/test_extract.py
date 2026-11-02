@@ -150,6 +150,24 @@ def test_mcg_and_units() -> None:
     assert (m.generic, m.unit) == ("insulin glargine", "units")
 
 
+def test_self_correction_keeps_the_corrected_dose() -> None:
+    ex = extract_transcript(
+        _transcript(
+            ("doctor", "And the Singulair, what dose are you on?"),
+            ("patient", "Um, 20 milligrams, no wait, 10 milligrams, at bedtime."),
+        )
+    )
+    carried = next(m for m in ex.medications if m.carried)
+    assert (carried.generic, carried.strength, carried.doses) == (
+        "montelukast",
+        10.0,
+        ((10.0, "mg"),),
+    )
+    # without a correction cue both doses are kept and the first is primary
+    m = extract_text("Metformin 500 mg and later 1000 mg.").medications[0]
+    assert m.strength == 500.0 and len(m.doses) == 2
+
+
 def test_prn() -> None:
     m = extract_text("Ibuprofen 400 mg as needed.").medications[0]
     assert m.prn and m.frequency is None

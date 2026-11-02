@@ -211,6 +211,13 @@ CASES = [
         n=note(replace={"P1": "Continue meloxicam 7.5 mg PO daily; follow up in 4 weeks."}),
     ),
     case("MED-ACTION", True, "decision-missing-from-plan", n=note(drop=("P2",))),
+    case(
+        "MED-ACTION",
+        True,
+        "stop-without-any-stated-decision",
+        tx(replace={15: "Everything else stays the same."}),
+        note(replace={"P2": "Stop lisinopril; follow up in 4 weeks."}),
+    ),
     # ------------------------------------------------------------------ DOSE-MISMATCH
     case("DOSE-MISMATCH", False, "base"),
     case(
