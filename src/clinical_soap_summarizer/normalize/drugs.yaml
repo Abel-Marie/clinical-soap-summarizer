@@ -1,0 +1,81 @@
+# Local RxNorm-style drug dictionary used for recognition and normalisation.
+#
+# rxcui: ingredient-level RxNorm concept IDs, included for illustration. They were not
+#        re-verified against a live RxNav service in this offline build; check before any real use.
+# brands / synonyms: surface forms mapped to the generic name.
+# This file is the *system's* knowledge. It intentionally does not import the simulator's
+# catalog: gaps between the two (e.g. a brand name the KB does not know) are real, measurable
+# extraction errors.
+version: "1.0.0"
+drugs:
+  - {generic: lisinopril, rxcui: "29046", brands: [Zestril, Prinivil]}
+  - {generic: amlodipine, rxcui: "17767", brands: [Norvasc]}
+  - {generic: losartan, rxcui: "52175", brands: [Cozaar]}
+  - {generic: hydrochlorothiazide, rxcui: "5487", brands: [Microzide], synonyms: [HCTZ]}
+  - {generic: metoprolol, rxcui: "6918", brands: [Toprol XL, Toprol, Lopressor]}
+  - {generic: carvedilol, rxcui: "20352", brands: [Coreg]}
+  - {generic: propranolol, rxcui: "8787", brands: [Inderal]}
+  - {generic: diltiazem, rxcui: "3443", brands: [Cardizem]}
+  - {generic: atorvastatin, rxcui: "83367", brands: [Lipitor]}
+  - {generic: simvastatin, rxcui: "36567", brands: [Zocor]}
+  - {generic: rosuvastatin, rxcui: "301542", brands: [Crestor]}
+  - {generic: pravastatin, rxcui: "42463", brands: [Pravachol]}
+  - {generic: aspirin, rxcui: "1191", brands: [Bayer], synonyms: [ASA, baby aspirin]}
+  - {generic: clopidogrel, rxcui: "32968", brands: [Plavix]}
+  - {generic: apixaban, rxcui: "1364430", brands: [Eliquis]}
+  - {generic: rivaroxaban, rxcui: "1114195", brands: [Xarelto]}
+  - {generic: warfarin, rxcui: "11289", brands: [Coumadin, Jantoven]}
+  - {generic: furosemide, rxcui: "4603", brands: [Lasix]}
+  - {generic: spironolactone, rxcui: "9997", brands: [Aldactone]}
+  - {generic: digoxin, rxcui: "3407", brands: [Lanoxin]}
+  - {generic: metformin, rxcui: "6809", brands: [Glucophage]}
+  - {generic: glipizide, rxcui: "4821", brands: [Glucotrol]}
+  - {generic: sitagliptin, rxcui: "593411", brands: [Januvia]}
+  - {generic: insulin glargine, rxcui: "274783", brands: [Lantus, Basaglar], synonyms: [glargine]}
+  - {generic: levothyroxine, rxcui: "10582", brands: [Synthroid, Levoxyl]}
+  - {generic: montelukast, rxcui: "88249", brands: [Singulair]}
+  - {generic: fluticasone, rxcui: "41126", brands: [Flovent, Flonase]}
+  - {generic: albuterol, rxcui: "435", brands: [ProAir, Ventolin]}
+  - {generic: cetirizine, rxcui: "20610", brands: [Zyrtec]}
+  - {generic: loratadine, rxcui: "28889", brands: [Claritin]}
+  - {generic: sertraline, rxcui: "36437", brands: [Zoloft]}
+  - {generic: escitalopram, rxcui: "321988", brands: [Lexapro]}
+  - {generic: citalopram, rxcui: "2556", brands: [Celexa]}
+  - {generic: fluoxetine, rxcui: "4493", brands: [Prozac]}
+  - {generic: bupropion, rxcui: "42347", brands: [Wellbutrin]}
+  - {generic: duloxetine, rxcui: "72625", brands: [Cymbalta]}
+  - {generic: trazodone, rxcui: "10737", brands: []}
+  - {generic: gabapentin, rxcui: "25480", brands: [Neurontin]}
+  - {generic: sumatriptan, rxcui: "37418", brands: [Imitrex]}
+  - {generic: omeprazole, rxcui: "7646", brands: [Prilosec]}
+  - {generic: pantoprazole, rxcui: "40790", brands: [Protonix]}
+  - {generic: famotidine, rxcui: "4278", brands: [Pepcid]}
+  - {generic: ondansetron, rxcui: "26225", brands: [Zofran]}
+  - {generic: tamsulosin, rxcui: "77492", brands: [Flomax]}
+  - {generic: allopurinol, rxcui: "519", brands: [Zyloprim]}
+  - {generic: colchicine, rxcui: "2683", brands: [Colcrys]}
+  - {generic: prednisone, rxcui: "8640", brands: [Deltasone]}
+  - {generic: ibuprofen, rxcui: "5640", brands: [Advil, Motrin]}
+  - {generic: naproxen, rxcui: "7258", brands: [Aleve, Naprosyn]}
+  - {generic: meloxicam, rxcui: "41493", brands: [Mobic]}
+  - {generic: acetaminophen, rxcui: "161", brands: [Tylenol], synonyms: [APAP, paracetamol]}
+  - {generic: cyclobenzaprine, rxcui: "21949", brands: [Flexeril]}
+  - {generic: tramadol, rxcui: "10689", brands: [Ultram]}
+  - {generic: oxycodone, rxcui: "7804", brands: [OxyContin, Roxicodone]}
+  - {generic: hydrocodone, rxcui: "5489", brands: []}
+  - {generic: codeine, rxcui: "2670", brands: []}
+  - {generic: amoxicillin, rxcui: "723", brands: [Amoxil]}
+  - {generic: amoxicillin-clavulanate, rxcui: "19711", brands: [Augmentin], synonyms: [amoxicillin clavulanate, amox-clav]}
+  - {generic: penicillin v, rxcui: "7984", brands: [], synonyms: [penicillin vk, pen vk]}
+  - {generic: ampicillin, rxcui: "733", brands: []}
+  - {generic: cephalexin, rxcui: "2231", brands: [Keflex]}
+  - {generic: ceftriaxone, rxcui: "2193", brands: [Rocephin]}
+  - {generic: azithromycin, rxcui: "18631", brands: [Zithromax], synonyms: [Z-Pak, Z-pack]}
+  - {generic: doxycycline, rxcui: "3640", brands: []}
+  - {generic: ciprofloxacin, rxcui: "2551", brands: [Cipro]}
+  - {generic: levofloxacin, rxcui: "82122", brands: [Levaquin]}
+  - {generic: nitrofurantoin, rxcui: "7454", brands: [Macrobid, Macrodantin]}
+  - {generic: sulfamethoxazole-trimethoprim, rxcui: "10831", brands: [Bactrim, Septra], synonyms: [TMP-SMX, sulfamethoxazole trimethoprim]}
+  - {generic: clindamycin, rxcui: "2582", brands: [Cleocin]}
+  - {generic: metronidazole, rxcui: "6922", brands: [Flagyl]}
+  - {generic: valacyclovir, rxcui: "73645", brands: [Valtrex]}
