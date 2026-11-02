@@ -469,9 +469,14 @@ def evidence_link(ctx: CheckContext) -> list[RuleHit]:
             continue
         st_concepts = ctx.nx.for_source(sid).concepts()
         cited = set().union(*(ctx.tx.for_source(t).concepts() for t in st.evidence_turn_ids))
-        if st_concepts:
-            if st_concepts & cited:
+        # A trailing "; follow up in 4 weeks" is scaffolding, not the statement's clinical content:
+        # it only counts when it is the whole statement.
+        core = st_concepts - {"follow_up"}
+        if core:
+            if core & cited:
                 continue
+        elif st_concepts and st_concepts & cited:
+            continue
         else:
             words = _content_words(st.text)
             cited_words = set().union(
