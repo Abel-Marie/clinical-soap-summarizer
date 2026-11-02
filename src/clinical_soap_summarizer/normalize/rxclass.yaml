@@ -1,0 +1,29 @@
+# RxClass-style drug classes used for allergy cross-checks (ALLERGY-CONFLICT).
+# Hand-curated for this demo from common pharmacologic class groupings; not a live RxClass export.
+version: "1.0.0"
+classes:
+  penicillin: [amoxicillin, amoxicillin-clavulanate, penicillin v, ampicillin]
+  cephalosporin: [cephalexin, ceftriaxone]
+  sulfonamide_antibiotic: [sulfamethoxazole-trimethoprim]
+  fluoroquinolone: [ciprofloxacin, levofloxacin]
+  macrolide: [azithromycin]
+  tetracycline: [doxycycline]
+  lincosamide: [clindamycin]
+  nsaid: [ibuprofen, naproxen, meloxicam, aspirin]
+  opioid: [codeine, tramadol, oxycodone, hydrocodone]
+  statin: [atorvastatin, simvastatin, rosuvastatin, pravastatin]
+  ace_inhibitor: [lisinopril]
+  angiotensin_receptor_blocker: [losartan]
+  beta_blocker: [metoprolol, carvedilol, propranolol]
+  anticoagulant: [apixaban, rivaroxaban, warfarin]
+  ssri: [sertraline, escitalopram, citalopram, fluoxetine]
+  proton_pump_inhibitor: [omeprazole, pantoprazole]
+
+# Allergen (as normalised by the extractor) -> classes the allergy extends to.
+# A drug allergen not listed here extends to the classes of that drug plus the drug itself.
+allergen_classes:
+  penicillin: [penicillin]
+  sulfa: [sulfonamide_antibiotic]
+  nsaid: [nsaid]
+  cephalosporin: [cephalosporin]
+  codeine: [opioid]

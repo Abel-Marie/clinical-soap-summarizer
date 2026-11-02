@@ -1,0 +1,53 @@
+# ILLUSTRATIVE adult total daily dose ranges, summarised from public drug labeling (DailyMed)
+# for common oral/inhaled regimens. For demonstrating the DOSE-RANGE rule only.
+# NOT clinical guidance: no renal/hepatic adjustment, no indication-specific limits, no paediatrics.
+version: "1.0.0"
+unit_note: "min_daily / max_daily are totals per day in the listed unit"
+ranges:
+  lisinopril: {min_daily: 2.5, max_daily: 80, unit: mg}
+  amlodipine: {min_daily: 2.5, max_daily: 10, unit: mg}
+  losartan: {min_daily: 25, max_daily: 100, unit: mg}
+  hydrochlorothiazide: {min_daily: 12.5, max_daily: 50, unit: mg}
+  metoprolol: {min_daily: 25, max_daily: 400, unit: mg}
+  carvedilol: {min_daily: 6.25, max_daily: 100, unit: mg}
+  atorvastatin: {min_daily: 10, max_daily: 80, unit: mg}
+  simvastatin: {min_daily: 5, max_daily: 40, unit: mg}
+  rosuvastatin: {min_daily: 5, max_daily: 40, unit: mg}
+  aspirin: {min_daily: 81, max_daily: 4000, unit: mg}
+  clopidogrel: {min_daily: 75, max_daily: 300, unit: mg}
+  apixaban: {min_daily: 5, max_daily: 20, unit: mg}
+  warfarin: {min_daily: 1, max_daily: 15, unit: mg}
+  furosemide: {min_daily: 20, max_daily: 600, unit: mg}
+  spironolactone: {min_daily: 12.5, max_daily: 200, unit: mg}
+  metformin: {min_daily: 500, max_daily: 2550, unit: mg}
+  glipizide: {min_daily: 2.5, max_daily: 40, unit: mg}
+  sitagliptin: {min_daily: 25, max_daily: 100, unit: mg}
+  levothyroxine: {min_daily: 12.5, max_daily: 300, unit: mcg}
+  montelukast: {min_daily: 4, max_daily: 10, unit: mg}
+  fluticasone: {min_daily: 88, max_daily: 1760, unit: mcg}
+  cetirizine: {min_daily: 5, max_daily: 10, unit: mg}
+  loratadine: {min_daily: 5, max_daily: 10, unit: mg}
+  sertraline: {min_daily: 25, max_daily: 200, unit: mg}
+  escitalopram: {min_daily: 5, max_daily: 20, unit: mg}
+  bupropion: {min_daily: 100, max_daily: 450, unit: mg}
+  trazodone: {min_daily: 25, max_daily: 400, unit: mg}
+  gabapentin: {min_daily: 100, max_daily: 3600, unit: mg}
+  sumatriptan: {min_daily: 25, max_daily: 200, unit: mg}
+  omeprazole: {min_daily: 10, max_daily: 80, unit: mg}
+  pantoprazole: {min_daily: 20, max_daily: 80, unit: mg}
+  famotidine: {min_daily: 10, max_daily: 80, unit: mg}
+  tamsulosin: {min_daily: 0.4, max_daily: 0.8, unit: mg}
+  allopurinol: {min_daily: 100, max_daily: 800, unit: mg}
+  ibuprofen: {min_daily: 200, max_daily: 3200, unit: mg}
+  naproxen: {min_daily: 220, max_daily: 1500, unit: mg}
+  meloxicam: {min_daily: 7.5, max_daily: 15, unit: mg}
+  acetaminophen: {min_daily: 325, max_daily: 4000, unit: mg}
+  cyclobenzaprine: {min_daily: 5, max_daily: 30, unit: mg}
+  amoxicillin: {min_daily: 500, max_daily: 4000, unit: mg}
+  amoxicillin-clavulanate: {min_daily: 500, max_daily: 4000, unit: mg}
+  azithromycin: {min_daily: 250, max_daily: 2000, unit: mg}
+  doxycycline: {min_daily: 100, max_daily: 200, unit: mg}
+  cephalexin: {min_daily: 1000, max_daily: 4000, unit: mg}
+  nitrofurantoin: {min_daily: 100, max_daily: 400, unit: mg}
+  ciprofloxacin: {min_daily: 250, max_daily: 1500, unit: mg}
+  sulfamethoxazole-trimethoprim: {min_daily: 800, max_daily: 3200, unit: mg}
