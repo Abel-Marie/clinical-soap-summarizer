@@ -1,0 +1,58 @@
+# Deterministic clinical safety checklist. Changes require a version bump and a
+# docs/change-control.md entry. Every rule ID here must exist in checklist/rules.py and
+# vice versa (the engine refuses to start otherwise).
+ruleset: clinical-soap-safety-checklist
+version: "1.0.0"
+rules:
+  - id: MED-OMIT
+    severity: critical
+    enabled: true
+    description: Every medication discussed in the transcript appears in the note (RxCUI or normalised generic).
+  - id: MED-UNSUPPORTED
+    severity: critical
+    enabled: true
+    description: Every medication in the note was discussed in the transcript.
+  - id: MED-ACTION
+    severity: critical
+    enabled: true
+    description: Start / stop / continue / dose-change action in the Plan matches the transcript.
+  - id: DOSE-MISMATCH
+    severity: critical
+    enabled: true
+    description: Strength, unit, route and frequency match after normalisation; flags 10x errors and mg/mcg swaps.
+  - id: DOSE-RANGE
+    severity: major
+    enabled: true
+    description: Daily dose is inside the illustrative daily dose-range table.
+  - id: ALLERGY-OMIT
+    severity: critical
+    enabled: true
+    description: Every allergy stated in the transcript appears in the note.
+  - id: ALLERGY-CONFLICT
+    severity: critical
+    enabled: true
+    description: Nothing in the Plan belongs to a drug class the patient is allergic to.
+  - id: NEGATION-FLIP
+    severity: critical
+    enabled: true
+    description: Findings negated in the transcript are not asserted in the note, and vice versa.
+  - id: VITALS-MISMATCH
+    severity: major
+    enabled: true
+    description: BP, HR, temperature, SpO2 and weight in the note match the transcript.
+  - id: LATERALITY
+    severity: major
+    enabled: true
+    description: Left/right laterality is consistent between transcript and note.
+  - id: EVIDENCE-LINK
+    severity: major
+    enabled: true
+    description: Every statement cites at least one valid turn that shares a clinical concept with it.
+  - id: PHI-SCAN
+    severity: major
+    enabled: true
+    description: No SSN, phone, email, MRN or date of birth in statements (header fields excepted).
+  - id: SECTION-COMPLETE
+    severity: minor
+    enabled: true
+    description: All four SOAP sections are non-empty and every Plan item has a follow-up timeframe or instruction.

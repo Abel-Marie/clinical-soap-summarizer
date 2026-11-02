@@ -53,7 +53,7 @@ class ConText:
     def __init__(
         self,
         triggers: tuple[tuple[str, str, str], ...] = TRIGGERS,
-        max_forward: int = 12,
+        max_forward: int = 20,
         max_backward: int = 6,
     ) -> None:
         compiled = [(tuple(t.text for t in tokenize(p)), p, c, d) for p, c, d in triggers]
