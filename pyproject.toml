@@ -1,6 +1,6 @@
 [project]
 name = "clinical-soap-summarizer"
-version = "0.0.1"
+version = "1.0.0"
 description = "Transcript-to-SOAP note generation with turn-level evidence, a deterministic 13-rule safety checklist, and a hash-chained audit log. Synthetic data only; not a medical device."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
