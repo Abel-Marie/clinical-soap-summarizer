@@ -1,0 +1,106 @@
+dataset,encounter_id,dialogue,note
+synthetic-fixture,ACI-SYN-001,"[doctor] hi , what brings you in today ?
+[patient] um , my right knee has been aching for about three weeks .
+[doctor] any swelling in the right knee ?
+[patient] yeah , a little .
+[doctor] any fevers ?
+[patient] no .
+[doctor] are you still taking lisinopril 10 mg once a day ?
+[patient] yes .
+[doctor] any allergies to medications ?
+[patient] penicillin , i get hives .
+[doctor] okay . your blood pressure is 138 over 86 , heart rate 72 .
+[doctor] on exam , your right knee has some swelling and tenderness , but no redness .
+[doctor] so i think this is osteoarthritis of the right knee . let's start meloxicam 7.5 mg once a day .
+[patient] okay .
+[doctor] continue the lisinopril 10 mg once a day . let's have you come back in four weeks .","CHIEF COMPLAINT
+
+Right knee pain.
+
+HISTORY OF PRESENT ILLNESS
+
+Patient reports right knee pain for 3 weeks with mild right knee swelling. Denies fever.
+
+MEDICATIONS
+
+Lisinopril 10 mg PO daily.
+
+ALLERGIES
+
+Penicillin (hives).
+
+PHYSICAL EXAM
+
+BP 138/86, HR 72. Right knee swelling and tenderness, no redness.
+
+ASSESSMENT AND PLAN
+
+Osteoarthritis of the right knee. Start meloxicam 7.5 mg PO daily; follow up in 4 weeks. Continue lisinopril 10 mg PO daily; follow up in 4 weeks."
+synthetic-fixture,ACI-SYN-002,"[doctor] good to see you again . how have things been ?
+[patient] pretty good , just here for my diabetes check-up .
+[doctor] any chest pain or shortness of breath ?
+[patient] no , none of that .
+[doctor] you're on metformin 500 mg twice a day ?
+[patient] yep .
+[doctor] any drug allergies ?
+[patient] sulfa drugs , i get a rash .
+[doctor] your blood pressure is 126 over 78 , heart rate 80 , and your weight is 204 pounds .
+[doctor] your diabetes looks stable . let's increase the metformin from 500 to 1000 mg twice a day .
+[patient] sounds good .
+[doctor] follow up in three months .","CHIEF COMPLAINT
+
+Diabetes follow-up.
+
+HISTORY OF PRESENT ILLNESS
+
+Here for type 2 diabetes follow-up. Denies chest pain and shortness of breath.
+
+MEDICATIONS
+
+Metformin 500 mg PO BID.
+
+ALLERGIES
+
+Sulfa (rash).
+
+PHYSICAL EXAM
+
+BP 126/78, HR 80, weight 204 lb.
+
+ASSESSMENT AND PLAN
+
+Type 2 diabetes, stable. Increase metformin to 1000 mg PO BID; follow up in 3 months."
+synthetic-fixture,ACI-SYN-003,"[doctor] what's going on today ?
+[patient] it burns when i pee , for a couple of days now .
+[doctor] any fevers or back pain ?
+[patient] nope .
+[doctor] are you on any medications ?
+[patient] just omeprazole 20 mg every morning .
+[doctor] any allergies ?
+[patient] no , no allergies .
+[doctor] your temperature is 98.4 and heart rate 76 .
+[doctor] i think this is an uncomplicated urinary tract infection . let's start nitrofurantoin 100 mg twice a day .
+[patient] okay .
+[doctor] continue the omeprazole 20 mg once a day . follow up in one week if not better .","CHIEF COMPLAINT
+
+Dysuria.
+
+HISTORY OF PRESENT ILLNESS
+
+Dysuria for 2 days. Denies fever and back pain.
+
+MEDICATIONS
+
+Omeprazole 20 mg PO daily.
+
+ALLERGIES
+
+NKDA.
+
+PHYSICAL EXAM
+
+Temp 98.4 F, HR 76.
+
+ASSESSMENT AND PLAN
+
+Uncomplicated urinary tract infection. Start nitrofurantoin 100 mg PO BID; follow up in 1 week if not improved. Continue omeprazole 20 mg PO daily; follow up in 1 week."

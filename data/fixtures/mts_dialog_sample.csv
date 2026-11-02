@@ -1,0 +1,21 @@
+ID,section_header,section_text,dialogue
+0,GENHX,"The patient reports left ankle swelling and pain since twisting it two days ago. Denies numbness. Taking ibuprofen 400 mg three times a day.","Doctor: What happened to your ankle?
+Patient: I twisted my left ankle two days ago and it's all swollen.
+Doctor: Any pain?
+Patient: Yeah, it hurts when I walk.
+Doctor: Any numbness?
+Patient: No.
+Doctor: Are you taking anything for it?
+Patient: Ibuprofen, 400 milligrams, three times a day."
+1,ALLERGY,"Allergic to penicillin (hives) and possibly codeine (nausea).","Doctor: Do you have any allergies?
+Patient: Penicillin, I get hives.
+Doctor: Anything else?
+Patient: I think maybe codeine? It made me nauseous once."
+2,MEDICATIONS,"Levothyroxine 75 mcg daily, atorvastatin 40 mg at bedtime.","Doctor: What medications are you taking?
+Patient: Levothyroxine 75 micrograms every morning.
+Doctor: Anything else?
+Patient: Lipitor, 40 milligrams at bedtime."
+3,FAM/SOCHX,"Father had a myocardial infarction. Mother had type 2 diabetes.","Doctor: Any medical problems in your family?
+Patient: My father had a heart attack.
+Doctor: And your mother?
+Patient: She had diabetes."
