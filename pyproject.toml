@@ -39,7 +39,7 @@ packages = ["src/clinical_soap_summarizer"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["src", "tests", "evals"]
+src = ["src", "tests", "."]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
