@@ -171,7 +171,7 @@ Rules and their blind spots: [`docs/checklist-spec.md`](docs/checklist-spec.md).
 |---|---|
 | This repository (code, docs, synthetic fixtures) | MIT (`LICENSE`) |
 | pydantic, pydantic-settings, PyYAML | MIT |
-| anthropic SDK (optional `llm` extra) | MIT |
+| anthropic SDK (optional `llm` extra) | Apache-2.0 |
 | Streamlit (optional `ui` extra) | Apache-2.0 |
 | ruff, mypy, pytest, pre-commit (dev) | MIT |
 | ACI-Bench, MTS-Dialog | Not included or redistributed; loaders only. See each dataset's own licence |
