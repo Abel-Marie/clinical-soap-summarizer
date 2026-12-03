@@ -1,5 +1,4 @@
 # clinical-soap-summarizer
-[![ci](https://github.com/Abel-Marie/clinical-soap-summarizer/actions/workflows/ci.yml/badge.svg)](https://github.com/Abel-Marie/clinical-soap-summarizer/actions/workflows/ci.yml)
 
 Doctor–patient transcript in, structured SOAP note out — with every statement linked to the
 transcript turns it came from, a **deterministic 13-rule safety checklist** that blocks dangerous
